@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from "vue";
+import { computed, ref } from "vue";
 import AppSidebar from "./components/AppSidebar.vue";
 import AppTopbar from "./components/AppTopbar.vue";
 import StatsOverview from "./components/StatsOverview.vue";
@@ -18,17 +18,6 @@ const lists = [
   { name: "Work", count: 5, color: "#f7a04b" },
   { name: "Personal", count: 3, color: "#3fbf94" },
   { name: "Marketing", count: 4, color: "#5aa9f7" },
-];
-
-const stats = [
-  { label: "Tasks today", value: "6", foot: "+2 since yesterday", tone: "up" },
-  { label: "Completed", value: "2", foot: "33% of today", tone: "flat" },
-  {
-    label: "Focus time",
-    value: "3h 20m",
-    foot: "2 deep work sessions",
-    tone: "flat",
-  },
 ];
 
 const todayTasks = [
@@ -101,7 +90,44 @@ const upcomingTasks = [
   },
 ];
 
-const doneToday = computed(() => todayTasks.filter((task) => task.done).length);
+let taskId = 0;
+const tasks = ref(todayTasks.map((task) => ({ id: ++taskId, ...task })));
+const isAdding = ref(false);
+
+const doneToday = computed(
+  () => tasks.value.filter((task) => task.done).length,
+);
+
+const progress = computed(() =>
+  tasks.value.length
+    ? Math.round((doneToday.value / tasks.value.length) * 100)
+    : 0,
+);
+
+const stats = computed(() => [
+  {
+    label: "Tasks today",
+    value: String(tasks.value.length),
+    foot: "+2 since yesterday",
+    tone: "up",
+  },
+  {
+    label: "Completed",
+    value: String(doneToday.value),
+    foot: `${progress.value}% of today`,
+    tone: "flat",
+  },
+  {
+    label: "Focus time",
+    value: "3h 20m",
+    foot: "2 deep work sessions",
+    tone: "flat",
+  },
+]);
+
+function addTask(task) {
+  tasks.value.push({ id: ++taskId, done: false, people: ["AM"], ...task });
+}
 </script>
 
 <template>
@@ -116,17 +142,21 @@ const doneToday = computed(() => todayTasks.filter((task) => task.done).length);
         <AppTopbar
           eyebrow="Tuesday, 16 December"
           greeting="Good morning, Alex"
-          :total="todayTasks.length"
+          :total="tasks.length"
           :done="doneToday"
+          @new-task="isAdding = true"
         />
 
-        <StatsOverview
-          :stats="stats"
-          :done="doneToday"
-          :total="todayTasks.length"
-        />
+        <StatsOverview :stats="stats" :done="doneToday" :total="tasks.length" />
 
-        <TaskSection title="Today" :tasks="todayTasks" :done="doneToday" />
+        <TaskSection
+          title="Today"
+          :tasks="tasks"
+          :done="doneToday"
+          :adding="isAdding"
+          @add="addTask"
+          @update:adding="isAdding = $event"
+        />
 
         <UpcomingList :tasks="upcomingTasks" />
       </main>

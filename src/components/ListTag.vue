@@ -1,13 +1,13 @@
 <script setup>
-import ListTag from './ListTag.vue'
+import ListTag from "./ListTag.vue";
 
 defineProps({
   list: { type: String, required: true },
-})
+});
 </script>
 
 <template>
-  <span class="tag" :class="'tag--' + list.toLowerCase()">{{ list }}</span>
+  <span class="tag" :class="'tag--' + list.toLowerCase()">!!!!{{ list }}</span>
 </template>
 
 <style scoped>

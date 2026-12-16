@@ -53,7 +53,7 @@ const avatarClass = (index) => avatarPool[index % avatarPool.length];
               stroke-linecap="round"
             />
           </svg>
-          {{ task.time }}
+          !!!{{ task.time }}
         </span>
       </div>
     </div>

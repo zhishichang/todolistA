@@ -1,10 +1,12 @@
 <script setup>
 defineProps({
-  eyebrow: { type: String, default: '' },
-  greeting: { type: String, default: '' },
+  eyebrow: { type: String, default: "" },
+  greeting: { type: String, default: "" },
   total: { type: Number, default: 0 },
   done: { type: Number, default: 0 },
-})
+});
+
+defineEmits(["new-task"]);
 </script>
 
 <template>
@@ -13,8 +15,8 @@ defineProps({
       <p class="eyebrow">{{ eyebrow }}</p>
       <h1>{{ greeting }}</h1>
       <p class="subtitle">
-        You have <b>{{ total }} tasks</b> planned today — {{ done }} already done. Keep the streak
-        alive.
+        You have <b>{{ total }} tasks</b> planned today — {{ done }} already
+        done. Keep the streak alive.
       </p>
     </div>
 
@@ -37,7 +39,7 @@ defineProps({
         <span class="icon-dot"></span>
       </button>
 
-      <button class="primary-btn" type="button">
+      <button class="primary-btn" type="button" @click="$emit('new-task')">
         <span class="plus">+</span>
         New task
       </button>
@@ -104,7 +106,9 @@ defineProps({
   background: #fff;
   color: #6a6579;
   cursor: pointer;
-  transition: border-color 0.2s ease, color 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .icon-btn:hover {
@@ -142,7 +146,9 @@ defineProps({
   font-weight: 600;
   cursor: pointer;
   box-shadow: 0 14px 26px -14px rgba(108, 92, 231, 0.85);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .primary-btn:hover {
