@@ -1,4 +1,4 @@
-# Vue 3 + Vite
+# Vue 3 + Vite + TypeScript
 
 this is vue3 + TS  的项目
 
